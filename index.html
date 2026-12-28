@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Star IQ Pro — Evaluación Psicométrica</title>
+  <style>
+    :root {
+      --bg-main: #0b1120;
+      --bg-card: #111827;
+      --border: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --danger: #ef4444;
+      --success: #10b981;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 12px 20px;
+      transition: background 0.6s ease;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(17, 24, 39, 0.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      padding: 10px 13px;
+      border-radius: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      border: 1px solid var(--accent);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 16px var(--accent-soft);
+      padding: 4px;
+    }
+
+    .logo-badge svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand h1 {
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .brand span {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .iq-pill {
+      text-align: right;
+    }
+
+    .iq-label {
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--text-muted);
+    }
+
+    .iq-value {
+      font-size: 1.42rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    .user-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(17, 24, 39, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 6px 11px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .user-strip strong {
+      color: var(--text-main);
+    }
+
+    .user-strip button {
+      padding: 4px 8px;
+      font-size: 0.68rem;
+      border-radius: 8px;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stat-card {
+      background: rgba(17, 24, 39, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 7px 10px;
+      text-align: center;
+    }
+
+    .stat-card small {
+      display: block;
+      font-size: 0.65rem;
+      color: var(--text-muted);
+    }
+
+    .stat-card strong {
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .board-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: rgba(15, 23, 42, 0.92);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 10px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Emblema central (no bloquea los toques del jugador) */
+    .board-center-logo {
+      position: absolute;
+      width: 42%;
+      height: 42%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.11;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    canvas#gameCanvas {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+      border-radius: 12px;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--success));
+      transition: width 0.25s ease;
+    }
+
+    .status-msg {
+      text-align: center;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      min-height: 20px;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: #1e293b;
+      color: var(--text-main);
+      padding: 11px 6px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #0b1120;
+      border-color: transparent;
+    }
+
+/* Modales */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.88);
+      backdrop-filter: blur(7px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      background: #111827;
+      border: 1px solid var(--accent);
+      border-radius: 20px;
+      padding: 20px 18px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      max-height: 92dvh;
+      overflow-y: auto;
+    }
+
+    .modal-logo {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 10px;
+      display: block;
+    }
+
+    .modal-card h2 {
+      font-size: 1.24rem;
+      margin-bottom: 4px;
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .form-group input {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: var(--text-main);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      outline: none;
+      user-select: text;
+    }
+
+    .form-group input:focus {
+      border-color: var(--accent);
+    }
+
+    .quiz-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .quiz-timer-wrap {
+      width: 100%;
+      height: 7px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 8px 0 12px;
+    }
+
+    .quiz-timer-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--success), var(--accent), var(--danger));
+      transition: width 0.25s linear;
+    }
+
+    .quiz-question {
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.38;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+
+    .quiz-opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      color: var(--text-main);
+    }
+
+    .quiz-opt-btn.correct {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: var(--success);
+      color: #6ee7b7;
+    }
+
+    .quiz-opt-btn.wrong {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--danger);
+      color: #fca5a5;
+    }
+
+    .quiz-feedback {
+      min-height: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .iq-delta {
+      display: inline-block;
+      margin: 10px 0 12px;
+      padding: 7px 15px;
+      border-radius: 99px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 1.12rem;
+      font-weight: 900;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .modal-item {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 9px;
+      border-radius: 12px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .modal-item strong {
+      display: block;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    .chart-box {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      margin: 10px 0 14px;
+    }
+
+    canvas#iqChart {
+      width: 100%;
+      height: 150px;
+      display: block;
+    }
+
+    .ranking-list {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .rank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+    }
+
+    .rank-row strong {
+      color: var(--accent);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-row button {
+      width: 100%;
+      padding: 12px;
+    }
+  </style>
+</head>
+<body>
+<div class="app-container">
+    <header>
+      <div class="brand">
+        <div class="logo-badge" aria-label="Logo Star IQ Pro">
+          <!-- Logo Luna Creciente y Estrella -->
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M62 16 A36 36 0 1 0 84 68 A28 28 0 1 1 62 16 Z" fill="var(--accent)"/>
+            <polygon points="64,34 68.5,45 80,46 71.2,53.5 74,65 64,58.8 54,65 56.8,53.5 48,46 59.5,45" fill="#f8fafc"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Star IQ Pro</h1>
+          <span id="themeName">Nivel 1 · Órbita Ámbar</span>
+        </div>
+      </div>
+      <div class="iq-pill">
+        <div class="iq-label">CI Wechsler</div>
+        <div class="iq-value" id="iqValue">100</div>
+      </div>
+    </header>
+
+    <div class="user-strip">
+      <span id="userBanner">Participante: <strong>Sin registrar</strong></span>
+      <button id="btnEditProfile">Perfil</button>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-card">
+        <small>Nivel</small>
+        <strong id="levelDisplay">1</strong>
+      </div>
+      <div class="stat-card">
+        <small>Tiempo</small>
+        <strong id="timerDisplay">00:00</strong>
+      </div>
+      <div class="stat-card">
+        <small>Colores</small>
+        <strong id="pairsDisplay">0 / 4</strong>
+      </div>
+    </div>
+
+    <div class="board-wrapper">
+      <!-- Marca de agua central: Luna Creciente y Estrella -->
+      <svg class="board-center-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M62 16 A36 36 0 1 0 84 68 A28 28 0 1 1 62 16 Z" fill="var(--accent)"/>
+        <polygon points="64,34 68.5,45 80,46 71.2,53.5 74,65 64,58.8 54,65 56.8,53.5 48,46 59.5,45" fill="#f8fafc"/>
+      </svg>
+      <canvas id="gameCanvas"></canvas>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+
+    <div class="status-msg" id="statusMsg">Une un color para desbloquear su pregunta cognitiva.</div>
+
+    <div class="controls">
+      <button id="btnHint">💡 Pista</button>
+      <button id="btnReset">🔄 Reiniciar</button>
+      <button id="btnStats">📊 IQ</button>
+      <button id="btnSound">🔊 ON</button>
+    </div>
+  </div>
+
+  <!-- MODAL 1: REGISTRO -->
+  <div class="modal-backdrop" id="registerModal">
+    <div class="modal-card">
+      <svg class="modal-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M62 16 A36 36 0 1 0 84 68 A28 28 0 1 1 62 16 Z" fill="var(--accent)"/>
+        <polygon points="64,34 68.5,45 80,46 71.2,53.5 74,65 64,58.8 54,65 56.8,53.5 48,46 59.5,45" fill="#f8fafc"/>
+      </svg>
+      <h2>Registro en Star IQ Pro</h2>
+      <p style="color: var(--text-muted); font-size: 0.78rem; margin-bottom: 14px;">
+        Tu edad calibra el baremo psicométrico y el nivel de dificultad.
+      </p>
+      <div class="form-group">
+        <label for="regName">Nombre completo</label>
+        <input id="regName" type="text" placeholder="Ej: Carlos Pérez" maxlength="48" />
+      </div>
+      <div class="form-group">
+        <label for="regEmail">Correo electrónico</label>
+        <input id="regEmail" type="email" placeholder="ejemplo@correo.com" maxlength="64" />
+      </div>
+      <div class="form-group">
+        <label for="regAge">Edad (años)</label>
+        <input id="regAge" type="number" min="6" max="110" placeholder="Ej: 28" />
+      </div>
+      <div id="regError" style="color: var(--danger); font-size: 0.76rem; min-height: 18px; margin-bottom: 8px;"></div>
+      <button class="primary" id="btnSaveProfile" style="width:100%; padding:13px;">Comenzar Evaluación</button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: PREGUNTA CRONOMETRADA (60s) -->
+  <div class="modal-backdrop" id="quizModal">
+    <div class="modal-card">
+      <div class="quiz-badge" id="quizCategory">CIENCIA</div>
+      <div style="font-size:0.78rem; color:var(--text-muted);">
+        Tiempo restante: <strong id="quizSeconds" style="color:var(--accent);">60s</strong>
+      </div>
+      <div class="quiz-timer-wrap">
+        <div class="quiz-timer-bar" id="quizTimerBar"></div>
+      </div>
+      <div class="quiz-question" id="quizQuestion">¿Pregunta?</div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: RESULTADO DEL NIVEL -->
+  <div class="modal-backdrop" id="resultModal">
+    <div class="modal-card">
+      <h2 id="modalTitle">¡Nivel Completado!</h2>
+      <p id="modalProfile" style="color: var(--text-muted); font-size: 0.82rem;">Baremo Psicométrico</p>
+      <div class="iq-delta" id="modalIqDelta">IQ: 100 → 106 (Z = +0.40)</div>
+      <div class="modal-grid">
+        <div class="modal-item">Tiempo Tablero<strong id="modalTime">12s</strong></div>
+        <div class="modal-item">Aciertos Quiz<strong id="modalQuizAcc">3/3</strong></div>
+        <div class="modal-item">Choques / Errores<strong id="modalMistakes">0</strong></div>
+        <div class="modal-item">Récord IQ<strong id="modalBestIq">106</strong></div>
+      </div>
+      <div class="btn-row">
+        <button id="btnShowChartModal">📊 Evolución</button>
+        <button class="primary" id="btnNextLevel">Siguiente →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: GRÁFICA Y RANKING -->
+  <div class="modal-backdrop" id="statsModal">
+    <div class="modal-card">
+      <h2>📊 Curva de IQ & Ranking</h2>
+      <p style="color: var(--text-muted); font-size: 0.76rem;">Escala estándar Wechsler (Media = 100, DE = 15)</p>
+      <div class="chart-box">
+        <canvas id="iqChart"></canvas>
+      </div>
+      <h3 style="font-size: 0.86rem; text-align: left; margin-bottom: 6px; color: var(--text-muted);">🏆 Top 5 Mejores Evaluaciones</h3>
+      <div class="ranking-list" id="rankingList"></div>
+      <div class="btn-row">
+        <button id="btnClearData" style="color: var(--danger);">Reiniciar datos</button>
+        <button class="primary" id="btnCloseStats">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      // === BANCO DE PREGUNTAS (3 opciones parecidas, 1 correcta) ===
+      const QUESTION_BANK = [
+        { cat: "Historia Universal", q: "¿En qué año cayó el Imperio Romano de Occidente?", opts: ["476 d. C.", "456 d. C.", "496 d. C."], ans: 0 },
+        { cat: "Historia Universal", q: "¿Quién lideró la expedición que completó la primera circunnavegación de la Tierra?", opts: ["Fernando de Magallanes y Juan Sebastián Elcano", "Vasco da Gama y Bartolomé Dias", "Hernán Cortés y Pedro de Alvarado"], ans: 0 },
+        { cat: "Ciencia", q: "¿Qué partícula subatómica posee carga eléctrica negativa?", opts: ["Electrón", "Positrón", "Neutrón"], ans: 0 },
+        { cat: "Ciencia", q: "¿Cuál es el símbolo químico del elemento potasio?", opts: ["K", "P", "Po"], ans: 0 },
+        { cat: "Geografía", q: "¿Cuál es el desierto no polar más grande del planeta?", opts: ["Desierto del Sahara", "Desierto de Gobi", "Desierto de Arabia"], ans: 0 },
+        { cat: "Geografía", q: "¿Qué río atraviesa la mayor cantidad de países en Europa?", opts: ["Danubio", "Rin", "Volga"], ans: 0 },
+        { cat: "Cultura General", q: "¿Quién pintó la obra 'La noche estrellada' en 1889?", opts: ["Vincent van Gogh", "Paul Gauguin", "Claude Monet"], ans: 0 },
+        { cat: "Cultura General", q: "¿Cuál es el idioma con mayor número de hablantes nativos en el mundo?", opts: ["Chino mandarín", "Español", "Inglés"], ans: 0 },
+        { cat: "Salud", q: "¿Qué órgano produce principalmente la hormona insulina?", opts: ["Páncreas", "Hígado", "Bazo"], ans: 0 },
+        { cat: "Salud", q: "¿Cuál es la vitamina liposoluble esencial para la coagulación sanguínea?", opts: ["Vitamina K", "Vitamina D", "Vitamina E"], ans: 0 },
+        { cat: "Novedades", q: "¿Qué telescopio espacial reemplazó operativamente al Hubble para observar en infrarrojo profundo?", opts: ["James Webb", "Spitzer", "Kepler"], ans: 0 },
+        { cat: "Novedades", q: "¿Qué tecnología de baterías busca sustituir al ion-litio con mayor densidad energética?", opts: ["Estado sólido", "Níquel-cadmio", "Plomo-ácido"], ans: 0 },
+        { cat: "Tecnología", q: "¿Qué protocolo cifra la navegación web segura en 'https://'?", opts: ["TLS / SSL", "FTP / SFTP", "SMTP / IMAP"], ans: 0 },
+        { cat: "Tecnología", q: "¿Qué estructura de datos funciona bajo el principio LIFO (último en entrar, primero en salir)?", opts: ["Pila (Stack)", "Cola (Queue)", "Lista enlazada"], ans: 0 },
+        { cat: "Gramática", q: "¿Cuál de estas palabras está escrita correctamente según la RAE?", opts: ["Exuberante", "Exhuberante", "Eshuberante"], ans: 0 },
+        { cat: "Gramática", q: "¿Qué clase de palabra es 'rápidamente'?", opts: ["Adverbio de modo", "Adjetivo calificativo", "Sustantivo abstracto"], ans: 0 },
+        { cat: "Matemáticas", q: "¿Cuánto es el resultado de 15% de 240?", opts: ["36", "34", "38"], ans: 0 },
+        { cat: "Matemáticas", q: "¿Cuál es el valor de x en la ecuación 3x - 7 = 14?", opts: ["7", "6", "8"], ans: 0 },
+        { cat: "Cálculo", q: "¿Cuál es la derivada de f(x) = x² + 5x?", opts: ["2x + 5", "x² + 5", "2x + 1"], ans: 0 },
+        { cat: "Cálculo", q: "¿Cuál es la integral indefinida de 2x dx?", opts: ["x² + C", "2x² + C", "x + C"], ans: 0 },
+        { cat: "Geometría", q: "¿Cuánto suman los ángulos interiores de un hexágono convexo?", opts: ["720°", "540°", "900°"], ans: 0 },
+        { cat: "Geometría", q: "¿Cuál es el área de un círculo cuyo radio mide 3 cm?", opts: ["9π cm²", "6π cm²", "12π cm²"], ans: 0 },
+        { cat: "Tendencias", q: "¿Qué técnica de IA permite que un modelo aprenda con muy pocos ejemplos en el prompt?", opts: ["Few-shot learning", "Overfitting", "Tokenización básica"], ans: 0 },
+        { cat: "Tendencias", q: "¿Cuál es el estándar abierto más usado hoy para definir interfaces web progresivas instalables?", opts: ["PWA (Manifest + Service Worker)", "Flash Player", "ActiveX"], ans: 0 }
+      ];
+
+const THEMES = [
+        { name: "Órbita Ámbar", bg: "#0b1120", accent: "#f59e0b", grid: "rgba(255,255,255,0.08)" },
+        { name: "Pulso Neón", bg: "#0a192f", accent: "#38bdf8", grid: "rgba(56,189,248,0.12)" },
+        { name: "Circuito Esmeralda", bg: "#06211c", accent: "#10b981", grid: "rgba(16,185,129,0.14)" },
+        { name: "Núcleo Violeta", bg: "#180c24", accent: "#e879f9", grid: "rgba(232,121,249,0.14)" },
+        { name: "Acero Carmesí", bg: "#1f0a12", accent: "#fb7185", grid: "rgba(251,113,133,0.14)" }
+      ];
+
+      const PAIR_COLORS = ["#ef4444", "#3b82f6", "#10b981", "#f59e0b", "#a855f7", "#06b6d4", "#f43f5e", "#84cc16"];
+
+      const canvas = document.getElementById("gameCanvas");
+      const ctx = canvas.getContext("2d");
+      const chartCanvas = document.getElementById("iqChart");
+      const chartCtx = chartCanvas.getContext("2d");
+
+      const ui = {
+        themeName: document.getElementById("themeName"),
+        iqValue: document.getElementById("iqValue"),
+        userBanner: document.getElementById("userBanner"),
+        btnEditProfile: document.getElementById("btnEditProfile"),
+        levelDisplay: document.getElementById("levelDisplay"),
+        timerDisplay: document.getElementById("timerDisplay"),
+        pairsDisplay: document.getElementById("pairsDisplay"),
+        progressFill: document.getElementById("progressFill"),
+        statusMsg: document.getElementById("statusMsg"),
+        btnHint: document.getElementById("btnHint"),
+        btnReset: document.getElementById("btnReset"),
+        btnStats: document.getElementById("btnStats"),
+        btnSound: document.getElementById("btnSound"),
+        registerModal: document.getElementById("registerModal"),
+        regName: document.getElementById("regName"),
+        regEmail: document.getElementById("regEmail"),
+        regAge: document.getElementById("regAge"),
+        regError: document.getElementById("regError"),
+        btnSaveProfile: document.getElementById("btnSaveProfile"),
+        quizModal: document.getElementById("quizModal"),
+        quizCategory: document.getElementById("quizCategory"),
+        quizSeconds: document.getElementById("quizSeconds"),
+        quizTimerBar: document.getElementById("quizTimerBar"),
+        quizQuestion: document.getElementById("quizQuestion"),
+        quizOptions: document.getElementById("quizOptions"),
+        quizFeedback: document.getElementById("quizFeedback"),
+        resultModal: document.getElementById("resultModal"),
+        modalTitle: document.getElementById("modalTitle"),
+        modalProfile: document.getElementById("modalProfile"),
+        modalIqDelta: document.getElementById("modalIqDelta"),
+        modalTime: document.getElementById("modalTime"),
+        modalQuizAcc: document.getElementById("modalQuizAcc"),
+        modalMistakes: document.getElementById("modalMistakes"),
+        modalBestIq: document.getElementById("modalBestIq"),
+        btnNextLevel: document.getElementById("btnNextLevel"),
+        btnShowChartModal: document.getElementById("btnShowChartModal"),
+        statsModal: document.getElementById("statsModal"),
+        rankingList: document.getElementById("rankingList"),
+        btnCloseStats: document.getElementById("btnCloseStats"),
+        btnClearData: document.getElementById("btnClearData")
+      };
+
+      let userProfile = JSON.parse(localStorage.getItem("star_iq_user") || "null");
+      let levelNum = parseInt(localStorage.getItem("star_iq_level") || "1", 10);
+      let currentIQ = parseInt(localStorage.getItem("star_iq_current") || "100", 10);
+      let bestIQ = parseInt(localStorage.getItem("star_iq_best") || String(currentIQ), 10);
+      let iqHistory = JSON.parse(localStorage.getItem("star_iq_history") || JSON.stringify([100]));
+      let topRanking = JSON.parse(localStorage.getItem("star_iq_ranking") || "[]");
+
+      let currentLevel = null;
+      let paths = {};
+      let verifiedPairs = new Set();
+      let activePairId = null;
+      let isDrawing = false;
+      let hintActive = null;
+
+      let startTime = 0;
+      let elapsedSec = 0;
+      let timerInterval = null;
+      let mistakes = 0;
+      let hintsUsed = 0;
+      let soundEnabled = true;
+
+      let quizLocked = false;
+      let quizInterval = null;
+      let quizTimeLeft = 60;
+      let quizTotalAsked = 0;
+      let quizTotalCorrect = 0;
+      let quizTimes = [];
+      let pendingPairForQuiz = null;
+      let usedQuestionIndices = new Set();
+
+let audioCtx = null;
+      function playTone(freq, duration = 0.08, type = "sine", vol = 0.07) {
+        if (!soundEnabled) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {}
+      }
+
+      function getAgeNorm(age) {
+        const a = Number(age) || 25;
+        if (a <= 12) return { label: "Infantil (6-12)", sizeBonus: 0, timeFactor: 1.45, wallStart: 4 };
+        if (a <= 17) return { label: "Juvenil (13-17)", sizeBonus: 0, timeFactor: 1.15, wallStart: 3 };
+        if (a <= 59) return { label: "Adulto (18-59)", sizeBonus: 1, timeFactor: 1.0, wallStart: 2 };
+        return { label: "Senior (60+)", sizeBonus: 0, timeFactor: 1.35, wallStart: 3 };
+      }
+
+      function updateUserBanner() {
+        if (!userProfile) {
+          ui.userBanner.innerHTML = `Participante: <strong>Sin registrar</strong>`;
+          return;
+        }
+        const norm = getAgeNorm(userProfile.age);
+        ui.userBanner.innerHTML = `<strong>${userProfile.name}</strong> · ${userProfile.age} años (${norm.label})`;
+      }
+
+      function shuffle(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      function generateProceduralLevel(num) {
+        const theme = THEMES[(num - 1) % THEMES.length];
+        const norm = getAgeNorm(userProfile ? userProfile.age : 25);
+
+        const baseSize = num <= 1 ? 5 : num <= 3 ? 6 : 7;
+        const size = Math.min(7, baseSize + (norm.sizeBonus && num >= 2 ? 1 : 0));
+        const targetPairs = Math.min(7, num <= 1 ? 4 : num <= 3 ? 5 : 6);
+        const maxWalls = num < norm.wallStart ? 1 : Math.min(6, 1 + Math.floor(num / 2));
+
+        const occupied = new Set();
+        const walls = [];
+        const pairs = [];
+        const key = (r, c) => `${r},${c}`;
+        const dirs = [[1,0], [-1,0], [0,1], [0,-1]];
+        let attempts = 0;
+
+        while (pairs.length < targetPairs && attempts < 180) {
+          attempts++;
+          const r0 = Math.floor(Math.random() * size);
+          const c0 = Math.floor(Math.random() * size);
+          if (occupied.has(key(r0, c0))) continue;
+
+          const minLen = size >= 6 ? 4 : 3;
+          const maxLen = size + 1;
+          const desiredLen = minLen + Math.floor(Math.random() * (maxLen - minLen + 1));
+          const walk = [[r0, c0]];
+          const tempUsed = new Set([key(r0, c0)]);
+
+          for (let step = 1; step < desiredLen; step++) {
+            const [lr, lc] = walk[walk.length - 1];
+            const shuffledDirs = shuffle([...dirs]);
+            let moved = false;
+            for (const [dr, dc] of shuffledDirs) {
+              const nr = lr + dr;
+              const nc = lc + dc;
+              if (nr >= 0 && nc >= 0 && nr < size && nc < size && !occupied.has(key(nr, nc)) && !tempUsed.has(key(nr, nc))) {
+                walk.push([nr, nc]);
+                tempUsed.add(key(nr, nc));
+                moved = true;
+                break;
+              }
+            }
+            if (!moved) break;
+          }
+
+          if (walk.length >= minLen) {
+            walk.forEach(([r, c]) => occupied.add(key(r, c)));
+            pairs.push({
+              id: `p${pairs.length}`,
+              color: PAIR_COLORS[pairs.length % PAIR_COLORS.length],
+              start: walk[0],
+              end: walk[walk.length - 1],
+              hint: walk
+            });
+          }
+        }
+
+        if (pairs.length < 3) return generateProceduralLevel(num);
+
+        const freeCells = [];
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (!occupied.has(key(r, c))) freeCells.push([r, c]);
+          }
+        }
+        shuffle(freeCells);
+        for (let i = 0; i < Math.min(maxWalls, freeCells.length); i++) {
+          walls.push(freeCells[i]);
+        }
+
+        return {
+          name: `Nivel ${num} · ${theme.name}`,
+          size,
+          optimalTime: Math.round((16 + pairs.length * 7 + walls.length * 2) * norm.timeFactor),
+          bg: theme.bg,
+          accent: theme.accent,
+          gridColor: theme.grid,
+          walls,
+          pairs
+        };
+      }
+
+      const sameCell = (a, b) => a && b && a[0] === b[0] && a[1] === b[1];
+      const isAdjacent = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) === 1;
+      const isWallAt = (r, c) => currentLevel.walls.some(w => w[0] === r && w[1] === c);
+
+      function getEndpointAt(r, c) {
+        for (const p of currentLevel.pairs) {
+          if (sameCell(p.start, [r, c]) || sameCell(p.end, [r, c])) return p;
+        }
+        return null;
+      }
+
+      function getPathOwnerAt(r, c) {
+        for (const [id, cells] of Object.entries(paths)) {
+          if (cells.some(cell => cell[0] === r && cell[1] === c)) return id;
+        }
+        return null;
+      }
+
+      function isPairConnected(pair) {
+        const p = paths[pair.id];
+        if (!p || p.length < 2) return false;
+        return (
+          (sameCell(p[0], pair.start) && sameCell(p[p.length - 1], pair.end)) ||
+          (sameCell(p[0], pair.end) && sameCell(p[p.length - 1], pair.start))
+        );
+      }
+
+      function formatTime(sec) {
+        return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
+      }
+
+      function startLevel(num, reuseCurrent = false) {
+        levelNum = num;
+        localStorage.setItem("star_iq_level", String(levelNum));
+        if (!reuseCurrent || !currentLevel) currentLevel = generateProceduralLevel(levelNum);
+
+        document.documentElement.style.setProperty("--bg-main", currentLevel.bg);
+        document.documentElement.style.setProperty("--accent", currentLevel.accent);
+        ui.themeName.textContent = currentLevel.name;
+
+        paths = {};
+        currentLevel.pairs.forEach(p => { paths[p.id] = []; });
+        verifiedPairs.clear();
+        activePairId = null;
+        isDrawing = false;
+        hintActive = null;
+        mistakes = 0;
+        hintsUsed = 0;
+        quizTotalAsked = 0;
+        quizTotalCorrect = 0;
+        quizTimes = [];
+
+        startTime = Date.now();
+        elapsedSec = 0;
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+          if (quizLocked) return;
+          elapsedSec = Math.floor((Date.now() - startTime) / 1000);
+          ui.timerDisplay.textContent = formatTime(elapsedSec);
+        }, 500);
+
+        ui.levelDisplay.textContent = String(levelNum);
+        ui.iqValue.textContent = String(currentIQ);
+        ui.statusMsg.textContent = "Une un color para responder su pregunta y avanzar.";
+        ui.resultModal.classList.remove("active");
+
+        resizeCanvas();
+        updateProgressUI();
+        draw();
+      }
+
+function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const size = Math.min(rect.width - 20, rect.height - 20);
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(240, Math.floor(size * dpr));
+        canvas.height = Math.max(240, Math.floor(size * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function getCellFromPointer(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        const cellSize = rect.width / currentLevel.size;
+        const c = Math.floor((clientX - rect.left) / cellSize);
+        const r = Math.floor((clientY - rect.top) / cellSize);
+        if (r < 0 || c < 0 || r >= currentLevel.size || c >= currentLevel.size) return null;
+        return [r, c];
+      }
+
+      function draw() {
+        if (!currentLevel) return;
+        const rect = canvas.getBoundingClientRect();
+        const boardSize = rect.width;
+        const cellSize = boardSize / currentLevel.size;
+        ctx.clearRect(0, 0, boardSize, boardSize);
+
+        ctx.strokeStyle = currentLevel.gridColor;
+        ctx.lineWidth = 1.4;
+        for (let i = 0; i <= currentLevel.size; i++) {
+          const pos = i * cellSize;
+          ctx.beginPath(); ctx.moveTo(pos, 0); ctx.lineTo(pos, boardSize); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, pos); ctx.lineTo(boardSize, pos); ctx.stroke();
+        }
+
+        currentLevel.walls.forEach(([r, c]) => {
+          const x = c * cellSize + 4, y = r * cellSize + 4, w = cellSize - 8;
+          ctx.save();
+          ctx.fillStyle = "#334155"; ctx.strokeStyle = "#64748b"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.roundRect(x, y, w, w, 7); ctx.fill(); ctx.stroke();
+          ctx.strokeStyle = "rgba(15,23,42,0.7)"; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(x+7, y+7); ctx.lineTo(x+w-7, y+w-7); ctx.moveTo(x+w-7, y+7); ctx.lineTo(x+7, y+w-7); ctx.stroke();
+          ctx.restore();
+        });
+
+        if (hintActive && Date.now() < hintActive.expiresAt) {
+          const pair = currentLevel.pairs.find(p => p.id === hintActive.pairId);
+          if (pair && pair.hint) {
+            ctx.save();
+            ctx.strokeStyle = pair.color; ctx.globalAlpha = 0.42; ctx.lineWidth = cellSize * 0.28;
+            ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.setLineDash([7, 7]);
+            ctx.beginPath();
+            pair.hint.forEach(([r, c], i) => {
+              const cx = c * cellSize + cellSize / 2, cy = r * cellSize + cellSize / 2;
+              if (i === 0) ctx.moveTo(cx, cy); else ctx.lineTo(cx, cy);
+            });
+            ctx.stroke(); ctx.restore();
+          }
+        }
+
+        currentLevel.pairs.forEach(pair => {
+          const p = paths[pair.id];
+          if (!p || p.length < 2) return;
+          ctx.save();
+          ctx.strokeStyle = pair.color; ctx.lineWidth = cellSize * 0.34;
+          ctx.lineCap = "round"; ctx.lineJoin = "round";
+          ctx.shadowColor = pair.color; ctx.shadowBlur = verifiedPairs.has(pair.id) ? 16 : 6;
+          ctx.beginPath();
+          p.forEach(([r, c], i) => {
+            const cx = c * cellSize + cellSize / 2, cy = r * cellSize + cellSize / 2;
+            if (i === 0) ctx.moveTo(cx, cy); else ctx.lineTo(cx, cy);
+          });
+          ctx.stroke(); ctx.restore();
+        });
+
+        currentLevel.pairs.forEach(pair => {
+          const lockedDone = verifiedPairs.has(pair.id);
+          [pair.start, pair.end].forEach(([r, c]) => {
+            const cx = c * cellSize + cellSize / 2, cy = r * cellSize + cellSize / 2, radius = cellSize * 0.31;
+            ctx.save();
+            ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+            ctx.fillStyle = pair.color; ctx.shadowColor = pair.color; ctx.shadowBlur = lockedDone ? 18 : 10; ctx.fill();
+            ctx.beginPath(); ctx.arc(cx - radius * 0.28, cy - radius * 0.28, radius * 0.25, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(255,255,255,0.45)"; ctx.fill();
+            if (lockedDone) {
+              ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3;
+              ctx.beginPath(); ctx.arc(cx, cy, radius * 0.72, 0, Math.PI * 2); ctx.stroke();
+            }
+            ctx.restore();
+          });
+        });
+      }
+
+      function handleStart(clientX, clientY) {
+        if (quizLocked) return;
+        const cell = getCellFromPointer(clientX, clientY);
+        if (!cell) return;
+        const [r, c] = cell;
+        if (isWallAt(r, c)) return;
+
+        const endpoint = getEndpointAt(r, c);
+        if (endpoint && !verifiedPairs.has(endpoint.id)) {
+          activePairId = endpoint.id;
+          paths[activePairId] = [[r, c]];
+          isDrawing = true;
+          playTone(420, 0.06);
+          draw(); updateProgressUI();
+          return;
+        }
+
+        const owner = getPathOwnerAt(r, c);
+        if (owner && !verifiedPairs.has(owner)) {
+          activePairId = owner;
+          const idx = paths[owner].findIndex(pt => sameCell(pt, [r, c]));
+          paths[owner] = paths[owner].slice(0, idx + 1);
+          isDrawing = true;
+          playTone(360, 0.05);
+          draw(); updateProgressUI();
+        }
+      }
+
+      function handleMove(clientX, clientY) {
+        if (!isDrawing || !activePairId || quizLocked) return;
+        const cell = getCellFromPointer(clientX, clientY);
+        if (!cell) return;
+
+        const currentPath = paths[activePairId];
+        const last = currentPath[currentPath.length - 1];
+        if (sameCell(last, cell) || !isAdjacent(last, cell)) return;
+
+        if (currentPath.length >= 2 && sameCell(currentPath[currentPath.length - 2], cell)) {
+          currentPath.pop(); draw(); return;
+        }
+        if (currentPath.some(pt => sameCell(pt, cell))) return;
+
+        if (isWallAt(cell[0], cell[1])) {
+          mistakes++; playTone(150, 0.12, "sawtooth", 0.08);
+          ui.statusMsg.textContent = "🧱 ¡Muro bloqueado! Rodéalo.";
+          return;
+        }
+
+        const endpoint = getEndpointAt(cell[0], cell[1]);
+        if (endpoint && endpoint.id !== activePairId) {
+          mistakes++; playTone(170, 0.12, "sawtooth", 0.08);
+          ui.statusMsg.textContent = "⚠️ No puedes cruzar otro punto.";
+          return;
+        }
+
+        const owner = getPathOwnerAt(cell[0], cell[1]);
+        if (owner && owner !== activePairId) {
+          mistakes++; playTone(180, 0.1, "square", 0.06);
+          ui.statusMsg.textContent = "⚠️ ¡Choque! Evita cruzar otro camino.";
+          return;
+        }
+
+        currentPath.push(cell);
+        playTone(490 + currentPath.length * 22, 0.04, "sine", 0.04);
+
+        const activePair = currentLevel.pairs.find(p => p.id === activePairId);
+        if (isPairConnected(activePair)) {
+          isDrawing = false;
+          activePairId = null;
+          playTone(680, 0.1, "triangle", 0.08);
+          draw();
+          openQuizForPair(activePair);
+          return;
+        }
+
+        updateProgressUI();
+        draw();
+      }
+
+canvas.addEventListener("pointerdown", e => { e.preventDefault(); handleStart(e.clientX, e.clientY); });
+      canvas.addEventListener("pointermove", e => { e.preventDefault(); handleMove(e.clientX, e.clientY); });
+      window.addEventListener("pointerup", () => { isDrawing = false; activePairId = null; });
+
+      function pickRandomQuestion() {
+        if (usedQuestionIndices.size >= QUESTION_BANK.length) usedQuestionIndices.clear();
+        const available = [];
+        for (let i = 0; i < QUESTION_BANK.length; i++) {
+          if (!usedQuestionIndices.has(i)) available.push(i);
+        }
+        const chosenIdx = available[Math.floor(Math.random() * available.length)];
+        usedQuestionIndices.add(chosenIdx);
+        return QUESTION_BANK[chosenIdx];
+      }
+
+      function openQuizForPair(pair) {
+        quizLocked = true;
+        pendingPairForQuiz = pair;
+        quizTotalAsked++;
+        quizTimeLeft = 60;
+
+        const qObj = pickRandomQuestion();
+        const correctText = qObj.opts[qObj.ans];
+        const shuffledOpts = shuffle([...qObj.opts]);
+
+        ui.quizCategory.textContent = qObj.cat;
+        ui.quizQuestion.textContent = qObj.q;
+        ui.quizFeedback.textContent = "";
+        ui.quizSeconds.textContent = "60s";
+        ui.quizTimerBar.style.width = "100%";
+
+        ui.quizOptions.innerHTML = "";
+        shuffledOpts.forEach(optText => {
+          const btn = document.createElement("button");
+          btn.className = "quiz-opt-btn";
+          btn.textContent = optText;
+          btn.addEventListener("click", () => handleQuizAnswer(btn, optText === correctText, correctText));
+          ui.quizOptions.appendChild(btn);
+        });
+
+        ui.quizModal.classList.add("active");
+        clearInterval(quizInterval);
+        quizInterval = setInterval(() => {
+          quizTimeLeft--;
+          ui.quizSeconds.textContent = `${quizTimeLeft}s`;
+          ui.quizTimerBar.style.width = `${(quizTimeLeft / 60) * 100}%`;
+          if (quizTimeLeft <= 0) {
+            clearInterval(quizInterval);
+            handleQuizTimeout(correctText);
+          }
+        }, 1000);
+      }
+
+      function handleQuizAnswer(btn, isCorrect, correctText) {
+        clearInterval(quizInterval);
+        const allBtns = ui.quizOptions.querySelectorAll("button");
+        allBtns.forEach(b => b.disabled = true);
+
+        const timeUsed = 60 - quizTimeLeft;
+        quizTimes.push(Math.max(1, timeUsed));
+
+        if (isCorrect) {
+          btn.classList.add("correct");
+          ui.quizFeedback.style.color = "var(--success)";
+          ui.quizFeedback.textContent = `✅ ¡Correcto en ${timeUsed}s! Color desbloqueado.`;
+          quizTotalCorrect++;
+          verifiedPairs.add(pendingPairForQuiz.id);
+          playTone(760, 0.14, "triangle", 0.09);
+
+          setTimeout(() => {
+            ui.quizModal.classList.remove("active");
+            quizLocked = false;
+            pendingPairForQuiz = null;
+            updateProgressUI();
+            draw();
+            checkWin();
+          }, 950);
+        } else {
+          btn.classList.add("wrong");
+          allBtns.forEach(b => { if (b.textContent === correctText) b.classList.add("correct"); });
+          mistakes++;
+          ui.quizFeedback.style.color = "var(--danger)";
+          ui.quizFeedback.textContent = "❌ Incorrecto. Vuelve a unir este color con otra pregunta.";
+          playTone(170, 0.2, "sawtooth", 0.09);
+
+          setTimeout(() => {
+            paths[pendingPairForQuiz.id] = [];
+            ui.quizModal.classList.remove("active");
+            quizLocked = false;
+            pendingPairForQuiz = null;
+            updateProgressUI();
+            draw();
+          }, 1450);
+        }
+      }
+
+      function handleQuizTimeout(correctText) {
+        const allBtns = ui.quizOptions.querySelectorAll("button");
+        allBtns.forEach(b => {
+          b.disabled = true;
+          if (b.textContent === correctText) b.classList.add("correct");
+        });
+        quizTimes.push(60);
+        mistakes++;
+        ui.quizFeedback.style.color = "var(--danger)";
+        ui.quizFeedback.textContent = "⏱ Tiempo agotado (60s). Intenta de nuevo este color.";
+        playTone(150, 0.22, "sawtooth", 0.09);
+
+        setTimeout(() => {
+          paths[pendingPairForQuiz.id] = [];
+          ui.quizModal.classList.remove("active");
+          quizLocked = false;
+          pendingPairForQuiz = null;
+          updateProgressUI();
+          draw();
+        }, 1450);
+      }
+
+      function updateProgressUI() {
+        const count = verifiedPairs.size;
+        ui.pairsDisplay.textContent = `${count} / ${currentLevel.pairs.length}`;
+        ui.progressFill.style.width = `${Math.round((count / currentLevel.pairs.length) * 100)}%`;
+      }
+
+      function checkWin() {
+        if (verifiedPairs.size < currentLevel.pairs.length) return;
+        clearInterval(timerInterval);
+
+        const avgQuizTime = quizTimes.length ? quizTimes.reduce((a, b) => a + b, 0) / quizTimes.length : 30;
+        const speedSpatialZ = (currentLevel.optimalTime - elapsedSec) / Math.max(8, currentLevel.optimalTime * 0.45);
+        const speedQuizZ = (25 - avgQuizTime) / 15;
+        const accuracyRatio = quizTotalAsked > 0 ? quizTotalCorrect / quizTotalAsked : 1;
+        const accuracyZ = (accuracyRatio - 0.7) / 0.22;
+        const errorPenaltyZ = -(mistakes * 0.22 + hintsUsed * 0.35);
+
+        let compositeZ = (speedSpatialZ * 0.28) + (speedQuizZ * 0.24) + (accuracyZ * 0.36) + (errorPenaltyZ * 0.12) + (levelNum * 0.08);
+        compositeZ = Math.max(-2.5, Math.min(3.5, compositeZ));
+
+        const sessionIQ = Math.round(Math.max(55, Math.min(160, 100 + 15 * compositeZ)));
+        const prevIQ = currentIQ;
+        currentIQ = Math.round(prevIQ * 0.35 + sessionIQ * 0.65);
+        if (currentIQ > bestIQ) bestIQ = currentIQ;
+
+        iqHistory.push(currentIQ);
+        if (iqHistory.length > 25) iqHistory.shift();
+
+        topRanking.push({
+          name: userProfile ? userProfile.name : "Participante",
+          level: levelNum,
+          iq: currentIQ,
+          time: elapsedSec,
+          z: compositeZ.toFixed(2)
+        });
+        topRanking.sort((a, b) => b.iq - a.iq || a.time - b.time);
+        topRanking = topRanking.slice(0, 5);
+
+        localStorage.setItem("star_iq_current", String(currentIQ));
+        localStorage.setItem("star_iq_best", String(bestIQ));
+        localStorage.setItem("star_iq_history", JSON.stringify(iqHistory));
+        localStorage.setItem("star_iq_ranking", JSON.stringify(topRanking));
+
+        ui.iqValue.textContent = String(currentIQ);
+        let classification = "Promedio (90–109)";
+        if (currentIQ >= 130) classification = "Muy Superior (≥130)";
+        else if (currentIQ >= 120) classification = "Superior (120–129)";
+        else if (currentIQ >= 110) classification = "Promedio Alto (110–119)";
+        else if (currentIQ < 90) classification = "En Desarrollo (<90)";
+
+        ui.modalTitle.textContent = `¡Nivel ${levelNum} Superado!`;
+        ui.modalProfile.textContent = `Clasificación Wechsler: ${classification}`;
+        ui.modalIqDelta.textContent = `IQ: ${prevIQ} → ${currentIQ} (Z = ${compositeZ >= 0 ? "+" : ""}${compositeZ.toFixed(2)})`;
+        ui.modalTime.textContent = `${elapsedSec}s`;
+        ui.modalQuizAcc.textContent = `${quizTotalCorrect} / ${quizTotalAsked}`;
+        ui.modalMistakes.textContent = String(mistakes);
+        ui.modalBestIq.textContent = String(bestIQ);
+
+        playTone(523, 0.12, "triangle", 0.1);
+        setTimeout(() => playTone(659, 0.12, "triangle", 0.1), 100);
+        setTimeout(() => playTone(784, 0.22, "triangle", 0.11), 210);
+
+        ui.resultModal.classList.add("active");
+      }
+
+function drawStatsModal() {
+        const dpr = window.devicePixelRatio || 1;
+        const w = chartCanvas.parentElement.clientWidth - 20;
+        const h = 150;
+        chartCanvas.width = w * dpr;
+        chartCanvas.height = h * dpr;
+        chartCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        chartCtx.clearRect(0, 0, w, h);
+
+        const pad = 26;
+        const minVal = Math.min(70, ...iqHistory) - 5;
+        const maxVal = Math.max(130, ...iqHistory) + 5;
+        const range = Math.max(10, maxVal - minVal);
+
+        const y100 = h - pad - ((100 - minVal) / range) * (h - pad * 2);
+        chartCtx.strokeStyle = "rgba(255,255,255,0.18)";
+        chartCtx.setLineDash([4, 4]);
+        chartCtx.beginPath(); chartCtx.moveTo(pad, y100); chartCtx.lineTo(w - 10, y100); chartCtx.stroke();
+        chartCtx.setLineDash([]);
+
+        if (iqHistory.length > 0) {
+          chartCtx.strokeStyle = currentLevel.accent;
+          chartCtx.lineWidth = 3;
+          chartCtx.beginPath();
+          iqHistory.forEach((val, i) => {
+            const x = iqHistory.length === 1 ? (w - pad) / 2 + pad : pad + (i / (iqHistory.length - 1)) * (w - pad - 12);
+            const y = h - pad - ((val - minVal) / range) * (h - pad * 2);
+            if (i === 0) chartCtx.moveTo(x, y); else chartCtx.lineTo(x, y);
+          });
+          chartCtx.stroke();
+        }
+
+        ui.rankingList.innerHTML = topRanking.length === 0
+          ? `<div class="rank-row" style="justify-content:center;color:var(--text-muted)">Aún no hay evaluaciones guardadas.</div>`
+          : topRanking.map((r, i) => `
+              <div class="rank-row">
+                <span>#${i + 1} · ${r.name} (N${r.level}, ${r.time}s, Z=${r.z})</span>
+                <strong>IQ ${r.iq}</strong>
+              </div>
+            `).join("");
+
+        ui.statsModal.classList.add("active");
+      }
+
+      ui.btnSaveProfile.addEventListener("click", () => {
+        const name = ui.regName.value.trim();
+        const email = ui.regEmail.value.trim();
+        const age = parseInt(ui.regAge.value, 10);
+
+        if (name.length < 2) { ui.regError.textContent = "Ingresa un nombre válido."; return; }
+        if (!email.includes("@") || !email.includes(".")) { ui.regError.textContent = "Ingresa un correo electrónico válido."; return; }
+        if (isNaN(age) || age < 6 || age > 110) { ui.regError.textContent = "La edad debe estar entre 6 y 110 años."; return; }
+
+        ui.regError.textContent = "";
+        userProfile = { name, email, age };
+        localStorage.setItem("star_iq_user", JSON.stringify(userProfile));
+        updateUserBanner();
+        ui.registerModal.classList.remove("active");
+        startLevel(levelNum, false);
+      });
+
+      ui.btnEditProfile.addEventListener("click", () => {
+        if (userProfile) {
+          ui.regName.value = userProfile.name;
+          ui.regEmail.value = userProfile.email;
+          ui.regAge.value = userProfile.age;
+        }
+        ui.registerModal.classList.add("active");
+      });
+
+      ui.btnHint.addEventListener("click", () => {
+        if (quizLocked) return;
+        const pending = currentLevel.pairs.find(p => !verifiedPairs.has(p.id));
+        if (!pending) return;
+        hintsUsed++;
+        hintActive = { pairId: pending.id, expiresAt: Date.now() + 2500 };
+        ui.statusMsg.textContent = "💡 Pista activada (2.5s).";
+        playTone(620, 0.08, "sine", 0.06);
+        draw();
+        setTimeout(draw, 2600);
+      });
+
+      ui.btnReset.addEventListener("click", () => startLevel(levelNum, true));
+      ui.btnStats.addEventListener("click", drawStatsModal);
+      ui.btnShowChartModal.addEventListener("click", drawStatsModal);
+      ui.btnCloseStats.addEventListener("click", () => ui.statsModal.classList.remove("active"));
+      ui.btnNextLevel.addEventListener("click", () => startLevel(levelNum + 1, false));
+      ui.btnSound.addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        ui.btnSound.textContent = soundEnabled ? "🔊 ON" : "🔇 OFF";
+      });
+      ui.btnClearData.addEventListener("click", () => {
+        localStorage.clear();
+        currentIQ = 100; bestIQ = 100; iqHistory = [100]; topRanking = []; levelNum = 1; userProfile = null;
+        ui.statsModal.classList.remove("active");
+        updateUserBanner();
+        ui.registerModal.classList.add("active");
+      });
+
+      window.addEventListener("resize", () => { resizeCanvas(); draw(); });
+
+      updateUserBanner();
+      if (!userProfile) {
+        currentLevel = generateProceduralLevel(levelNum);
+        resizeCanvas(); draw();
+        ui.registerModal.classList.add("active");
+      } else {
+        startLevel(levelNum, false);
+      }
+    })();
+  </script>
+</body>
+</html>
