@@ -114,11 +114,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       background: rgba(17, 24, 39, 0.72);
       border: 1px solid var(--border);
       border-radius: 11px;
       padding: 6px 11px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
     }
 
@@ -130,30 +131,31 @@
       padding: 4px 8px;
       font-size: 0.68rem;
       border-radius: 8px;
+      flex-shrink: 0;
     }
 
     .stats-bar {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
     }
 
     .stat-card {
       background: rgba(17, 24, 39, 0.8);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 7px 10px;
+      padding: 7px 6px;
       text-align: center;
     }
 
     .stat-card small {
       display: block;
-      font-size: 0.65rem;
+      font-size: 0.62rem;
       color: var(--text-muted);
     }
 
     .stat-card strong {
-      font-size: 0.94rem;
+      font-size: 0.88rem;
       font-weight: 700;
     }
 
@@ -172,7 +174,6 @@
       overflow: hidden;
     }
 
-    /* Emblema central (no bloquea los toques del jugador) */
     .board-center-logo {
       position: absolute;
       width: 42%;
@@ -211,9 +212,9 @@
       transition: width 0.25s ease;
     }
 
-    .status-msg {
+.status-msg {
       text-align: center;
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       min-height: 20px;
     }
@@ -246,7 +247,6 @@
       border-color: transparent;
     }
 
-/* Modales */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -265,7 +265,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 390px;
+      max-width: 395px;
       background: #111827;
       border: 1px solid var(--accent);
       border-radius: 20px;
@@ -316,16 +316,28 @@
       border-color: var(--accent);
     }
 
+    .quiz-badges {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
     .quiz-badge {
       display: inline-block;
       background: var(--accent-soft);
       color: var(--accent);
       padding: 4px 10px;
       border-radius: 99px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
       text-transform: uppercase;
-      margin-bottom: 8px;
+    }
+
+    .quiz-badge.review {
+      background: rgba(56, 189, 248, 0.18);
+      color: #38bdf8;
     }
 
     .quiz-timer-wrap {
@@ -345,25 +357,25 @@
     }
 
     .quiz-question {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 700;
       line-height: 1.38;
-      margin-bottom: 14px;
+      margin-bottom: 13px;
       color: var(--text-main);
     }
 
     .quiz-options {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
       margin-bottom: 10px;
     }
 
     .quiz-opt-btn {
       width: 100%;
       text-align: left;
-      padding: 12px 14px;
-      font-size: 0.88rem;
+      padding: 11px 13px;
+      font-size: 0.87rem;
       background: #1e293b;
       border: 1px solid #334155;
       border-radius: 12px;
@@ -383,8 +395,9 @@
     }
 
     .quiz-feedback {
-      min-height: 20px;
-      font-size: 0.8rem;
+      min-height: 36px;
+      font-size: 0.78rem;
+      line-height: 1.35;
       font-weight: 600;
       margin-top: 4px;
     }
@@ -396,7 +409,7 @@
       border-radius: 99px;
       background: var(--accent-soft);
       color: var(--accent);
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       font-weight: 900;
     }
 
@@ -427,13 +440,24 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 10px;
-      margin: 10px 0 14px;
+      margin: 10px 0 12px;
     }
 
-    canvas#iqChart {
+canvas#iqChart {
       width: 100%;
-      height: 150px;
+      height: 145px;
       display: block;
+    }
+
+    .mastery-summary {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 8px 11px;
+      border-radius: 10px;
+      margin-bottom: 12px;
     }
 
     .ranking-list {
@@ -451,7 +475,7 @@
       background: rgba(255, 255, 255, 0.04);
       padding: 8px 11px;
       border-radius: 10px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
     }
 
     .rank-row strong {
@@ -470,11 +494,10 @@
   </style>
 </head>
 <body>
-<div class="app-container">
+  <div class="app-container">
     <header>
       <div class="brand">
         <div class="logo-badge" aria-label="Logo Star IQ Pro">
-          <!-- Logo Luna Creciente y Estrella -->
           <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
             <path d="M62 16 A36 36 0 1 0 84 68 A28 28 0 1 1 62 16 Z" fill="var(--accent)"/>
             <polygon points="64,34 68.5,45 80,46 71.2,53.5 74,65 64,58.8 54,65 56.8,53.5 48,46 59.5,45" fill="#f8fafc"/>
@@ -509,10 +532,13 @@
         <small>Colores</small>
         <strong id="pairsDisplay">0 / 4</strong>
       </div>
+      <div class="stat-card">
+        <small>Banco</small>
+        <strong id="masteryDisplay">0/72</strong>
+      </div>
     </div>
 
     <div class="board-wrapper">
-      <!-- Marca de agua central: Luna Creciente y Estrella -->
       <svg class="board-center-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <path d="M62 16 A36 36 0 1 0 84 68 A28 28 0 1 1 62 16 Z" fill="var(--accent)"/>
         <polygon points="64,34 68.5,45 80,46 71.2,53.5 74,65 64,58.8 54,65 56.8,53.5 48,46 59.5,45" fill="#f8fafc"/>
@@ -534,7 +560,7 @@
     </div>
   </div>
 
-  <!-- MODAL 1: REGISTRO -->
+<!-- MODAL 1: REGISTRO -->
   <div class="modal-backdrop" id="registerModal">
     <div class="modal-card">
       <svg class="modal-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -565,7 +591,10 @@
   <!-- MODAL 2: PREGUNTA CRONOMETRADA (60s) -->
   <div class="modal-backdrop" id="quizModal">
     <div class="modal-card">
-      <div class="quiz-badge" id="quizCategory">CIENCIA</div>
+      <div class="quiz-badges">
+        <span class="quiz-badge" id="quizCategory">CIENCIA</span>
+        <span class="quiz-badge review" id="quizModeBadge" style="display:none;">REPASO EDUCATIVO</span>
+      </div>
       <div style="font-size:0.78rem; color:var(--text-muted);">
         Tiempo restante: <strong id="quizSeconds" style="color:var(--accent);">60s</strong>
       </div>
@@ -600,10 +629,14 @@
   <!-- MODAL 4: GRÁFICA Y RANKING -->
   <div class="modal-backdrop" id="statsModal">
     <div class="modal-card">
-      <h2>📊 Curva de IQ & Ranking</h2>
+      <h2>📊 Curva de IQ & Dominio</h2>
       <p style="color: var(--text-muted); font-size: 0.76rem;">Escala estándar Wechsler (Media = 100, DE = 15)</p>
       <div class="chart-box">
         <canvas id="iqChart"></canvas>
+      </div>
+      <div class="mastery-summary" id="masterySummary">
+        <span>Dominadas: <strong>0 / 72</strong></span>
+        <span>Pendientes repaso: <strong>0</strong></span>
       </div>
       <h3 style="font-size: 0.86rem; text-align: left; margin-bottom: 6px; color: var(--text-muted);">🏆 Top 5 Mejores Evaluaciones</h3>
       <div class="ranking-list" id="rankingList"></div>
@@ -616,35 +649,106 @@
 
   <script>
     (() => {
-      // === BANCO DE PREGUNTAS (3 opciones parecidas, 1 correcta) ===
+      // === BANCO EDUCATIVO AMPLIADO (72 PREGUNTAS · 12 CATEGORÍAS × 6) ===
       const QUESTION_BANK = [
-        { cat: "Historia Universal", q: "¿En qué año cayó el Imperio Romano de Occidente?", opts: ["476 d. C.", "456 d. C.", "496 d. C."], ans: 0 },
-        { cat: "Historia Universal", q: "¿Quién lideró la expedición que completó la primera circunnavegación de la Tierra?", opts: ["Fernando de Magallanes y Juan Sebastián Elcano", "Vasco da Gama y Bartolomé Dias", "Hernán Cortés y Pedro de Alvarado"], ans: 0 },
-        { cat: "Ciencia", q: "¿Qué partícula subatómica posee carga eléctrica negativa?", opts: ["Electrón", "Positrón", "Neutrón"], ans: 0 },
-        { cat: "Ciencia", q: "¿Cuál es el símbolo químico del elemento potasio?", opts: ["K", "P", "Po"], ans: 0 },
-        { cat: "Geografía", q: "¿Cuál es el desierto no polar más grande del planeta?", opts: ["Desierto del Sahara", "Desierto de Gobi", "Desierto de Arabia"], ans: 0 },
-        { cat: "Geografía", q: "¿Qué río atraviesa la mayor cantidad de países en Europa?", opts: ["Danubio", "Rin", "Volga"], ans: 0 },
-        { cat: "Cultura General", q: "¿Quién pintó la obra 'La noche estrellada' en 1889?", opts: ["Vincent van Gogh", "Paul Gauguin", "Claude Monet"], ans: 0 },
-        { cat: "Cultura General", q: "¿Cuál es el idioma con mayor número de hablantes nativos en el mundo?", opts: ["Chino mandarín", "Español", "Inglés"], ans: 0 },
-        { cat: "Salud", q: "¿Qué órgano produce principalmente la hormona insulina?", opts: ["Páncreas", "Hígado", "Bazo"], ans: 0 },
-        { cat: "Salud", q: "¿Cuál es la vitamina liposoluble esencial para la coagulación sanguínea?", opts: ["Vitamina K", "Vitamina D", "Vitamina E"], ans: 0 },
-        { cat: "Novedades", q: "¿Qué telescopio espacial reemplazó operativamente al Hubble para observar en infrarrojo profundo?", opts: ["James Webb", "Spitzer", "Kepler"], ans: 0 },
-        { cat: "Novedades", q: "¿Qué tecnología de baterías busca sustituir al ion-litio con mayor densidad energética?", opts: ["Estado sólido", "Níquel-cadmio", "Plomo-ácido"], ans: 0 },
-        { cat: "Tecnología", q: "¿Qué protocolo cifra la navegación web segura en 'https://'?", opts: ["TLS / SSL", "FTP / SFTP", "SMTP / IMAP"], ans: 0 },
-        { cat: "Tecnología", q: "¿Qué estructura de datos funciona bajo el principio LIFO (último en entrar, primero en salir)?", opts: ["Pila (Stack)", "Cola (Queue)", "Lista enlazada"], ans: 0 },
-        { cat: "Gramática", q: "¿Cuál de estas palabras está escrita correctamente según la RAE?", opts: ["Exuberante", "Exhuberante", "Eshuberante"], ans: 0 },
-        { cat: "Gramática", q: "¿Qué clase de palabra es 'rápidamente'?", opts: ["Adverbio de modo", "Adjetivo calificativo", "Sustantivo abstracto"], ans: 0 },
-        { cat: "Matemáticas", q: "¿Cuánto es el resultado de 15% de 240?", opts: ["36", "34", "38"], ans: 0 },
-        { cat: "Matemáticas", q: "¿Cuál es el valor de x en la ecuación 3x - 7 = 14?", opts: ["7", "6", "8"], ans: 0 },
-        { cat: "Cálculo", q: "¿Cuál es la derivada de f(x) = x² + 5x?", opts: ["2x + 5", "x² + 5", "2x + 1"], ans: 0 },
-        { cat: "Cálculo", q: "¿Cuál es la integral indefinida de 2x dx?", opts: ["x² + C", "2x² + C", "x + C"], ans: 0 },
-        { cat: "Geometría", q: "¿Cuánto suman los ángulos interiores de un hexágono convexo?", opts: ["720°", "540°", "900°"], ans: 0 },
-        { cat: "Geometría", q: "¿Cuál es el área de un círculo cuyo radio mide 3 cm?", opts: ["9π cm²", "6π cm²", "12π cm²"], ans: 0 },
-        { cat: "Tendencias", q: "¿Qué técnica de IA permite que un modelo aprenda con muy pocos ejemplos en el prompt?", opts: ["Few-shot learning", "Overfitting", "Tokenización básica"], ans: 0 },
-        { cat: "Tendencias", q: "¿Cuál es el estándar abierto más usado hoy para definir interfaces web progresivas instalables?", opts: ["PWA (Manifest + Service Worker)", "Flash Player", "ActiveX"], ans: 0 }
+        // Historia Universal (6)
+        { id: "h1", cat: "Historia Universal", q: "¿En qué año cayó el Imperio Romano de Occidente?", opts: ["476 d. C.", "456 d. C.", "496 d. C."], ans: 0, exp: "Rómulo Augústulo fue depuesto en 476 d. C. por Odoacro." },
+        { id: "h2", cat: "Historia Universal", q: "¿Quiénes completaron la primera circunnavegación de la Tierra?", opts: ["Magallanes y Elcano", "Da Gama y Dias", "Cortés y Alvarado"], ans: 0, exp: "La expedición partió con Magallanes y concluyó bajo Elcano en 1522." },
+        { id: "h3", cat: "Historia Universal", q: "¿Qué documento inglés de 1215 limitó por primera vez el poder del monarca?", opts: ["Carta Magna", "Pacto de Westfalia", "Edicto de Nantes"], ans: 0, exp: "La Carta Magna sentó bases del derecho constitucional." },
+        { id: "h4", cat: "Historia Universal", q: "¿En qué siglo comenzó la Revolución Industrial en Gran Bretaña?", opts: ["Siglo XVIII", "Siglo XVII", "Siglo XIX"], ans: 0, exp: "Surgió alrededor de 1760 con la mecanización textil y el vapor." },
+        { id: "h5", cat: "Historia Universal", q: "¿Qué civilización mesoamericana construyó Tenochtitlán?", opts: ["Mexica (Azteca)", "Maya", "Tolteca"], ans: 0, exp: "Los mexicas fundaron Tenochtitlán en 1325 en el lago de Texcoco." },
+        { id: "h6", cat: "Historia Universal", q: "¿Qué tratado puso fin formal a la Primera Guerra Mundial?", opts: ["Tratado de Versalles", "Tratado de Utrecht", "Tratado de Tordesillas"], ans: 0, exp: "Se firmó el 28 de junio de 1919." },
+
+        // Ciencia (6)
+        { id: "s1", cat: "Ciencia", q: "¿Qué partícula subatómica posee carga eléctrica negativa?", opts: ["Electrón", "Positrón", "Neutrón"], ans: 0, exp: "El electrón tiene carga elemental negativa (-1)." },
+        { id: "s2", cat: "Ciencia", q: "¿Cuál es el símbolo químico del potasio?", opts: ["K", "P", "Po"], ans: 0, exp: "Proviene del neolatín kalium." },
+        { id: "s3", cat: "Ciencia", q: "¿Qué fenómeno explica la desviación de la luz al cambiar de medio?", opts: ["Refracción", "Difracción", "Polarización"], ans: 0, exp: "Ocurre por el cambio de velocidad de propagación de la onda." },
+        { id: "s4", cat: "Ciencia", q: "¿Cuál es la unidad SI de la resistencia eléctrica?", opts: ["Ohmio (Ω)", "Henrio (H)", "Siemens (S)"], ans: 0, exp: "Se define como voltio dividido entre amperio." },
+        { id: "s5", cat: "Ciencia", q: "¿Qué orgánulo celular realiza la síntesis de proteínas?", opts: ["Ribosoma", "Lisosoma", "Peroxisoma"], ans: 0, exp: "Traduce el ARN mensajero en cadenas polipeptídicas." },
+        { id: "s6", cat: "Ciencia", q: "¿Qué gas representa aproximadamente el 78% de la atmósfera terrestre?", opts: ["Nitrógeno", "Oxígeno", "Argón"], ans: 0, exp: "El nitrógeno molecular (N₂) domina la composición atmosférica." },
+
+        // Geografía (6)
+        { id: "g1", cat: "Geografía", q: "¿Cuál es el desierto cálido más grande del planeta?", opts: ["Sahara", "Gobi", "Arabia"], ans: 0, exp: "Cubre gran parte del norte de África." },
+        { id: "g2", cat: "Geografía", q: "¿Qué río atraviesa más países en Europa?", opts: ["Danubio", "Rin", "Volga"], ans: 0, exp: "Recorre o bordea diez países europeos." },
+        { id: "g3", cat: "Geografía", q: "¿Qué estrecho separa Asia de América del Norte?", opts: ["Estrecho de Bering", "Estrecho de Ormuz", "Estrecho de Malaca"], ans: 0, exp: "Conecta los mares de Chukchi y Bering." },
+        { id: "g4", cat: "Geografía", q: "¿Cuál es el país más extenso de Sudamérica?", opts: ["Brasil", "Argentina", "Colombia"], ans: 0, exp: "Ocupa cerca de la mitad del subcontinente." },
+        { id: "g5", cat: "Geografía", q: "¿Qué cordillera separa Europa de Asia en gran parte de su frontera?", opts: ["Montes Urales", "Montes Cárpatos", "Montes Balcanes"], ans: 0, exp: "Se extienden de norte a sur en Rusia." },
+        { id: "g6", cat: "Geografía", q: "¿Cuál es la capital más alta del mundo a nivel del mar?", opts: ["La Paz", "Quito", "Bogotá"], ans: 0, exp: "Su sede administrativa supera los 3.600 m s. n. m." },
+
+        // Cultura General (6)
+        { id: "c1", cat: "Cultura General", q: "¿Quién pintó 'La noche estrellada' en 1889?", opts: ["Vincent van Gogh", "Paul Gauguin", "Claude Monet"], ans: 0, exp: "La pintó durante su estancia en Saint-Rémy-de-Provence." },
+        { id: "c2", cat: "Cultura General", q: "¿Cuál es el idioma con más hablantes nativos?", opts: ["Chino mandarín", "Español", "Inglés"], ans: 0, exp: "Supera los 900 millones de hablantes nativos." },
+        { id: "c3", cat: "Cultura General", q: "¿Quién escribió 'Cien años de soledad'?", opts: ["Gabriel García Márquez", "Mario Vargas Llosa", "Julio Cortázar"], ans: 0, exp: "Publicado en 1967, es cumbre del realismo mágico." },
+        { id: "c4", cat: "Cultura General", q: "¿Qué instrumento musical tiene 88 teclas estándar?", opts: ["Piano", "Clave", "Órgano tubular"], ans: 0, exp: "Abarca siete octavas y una tercera menor." },
+        { id: "c5", cat: "Cultura General", q: "¿Qué metal es el principal componente del bronce?", opts: ["Cobre", "Zinc", "Níquel"], ans: 0, exp: "Aleación tradicional de cobre y estaño." },
+        { id: "c6", cat: "Cultura General", q: "¿En qué ciudad se ubica el Museo del Prado?", opts: ["Madrid", "Lisboa", "Sevilla"], ans: 0, exp: "Es una de las pinacotecas más importantes del mundo." },
+
+        // Salud (6)
+        { id: "h_1", cat: "Salud", q: "¿Qué órgano produce principalmente la insulina?", opts: ["Páncreas", "Hígado", "Bazo"], ans: 0, exp: "Las células beta de los islotes de Langerhans la secretan." },
+        { id: "h_2", cat: "Salud", q: "¿Qué vitamina es clave para la coagulación sanguínea?", opts: ["Vitamina K", "Vitamina D", "Vitamina E"], ans: 0, exp: "Participa en la síntesis de factores de coagulación." },
+        { id: "h_3", cat: "Salud", q: "¿Qué parte del cerebro coordina el equilibrio y la precisión motora?", opts: ["Cerebelo", "Tálamo", "Hipotálamo"], ans: 0, exp: "Ajusta finamente los movimientos voluntarios." },
+        { id: "h_4", cat: "Salud", q: "¿Qué proteína transporta oxígeno en los glóbulos rojos?", opts: ["Hemoglobina", "Albúmina", "Mioglobina"], ans: 0, exp: "Contiene grupos hemo con hierro." },
+        { id: "h_5", cat: "Salud", q: "¿Qué vaso sanguíneo lleva sangre oxigenada desde el corazón al cuerpo?", opts: ["Aorta", "Vena cava", "Arteria pulmonar"], ans: 0, exp: "Es la arteria principal de la circulación sistémica." },
+        { id: "h_6", cat: "Salud", q: "¿Qué mineral es indispensable para la transmisión del impulso nervioso?", opts: ["Sodio", "Cromo", "Manganeso"], ans: 0, exp: "Junto al potasio regula el potencial de membrana." },
+
+        // Novedades (6)
+        { id: "n1", cat: "Novedades", q: "¿Qué telescopio espacial observa en infrarrojo profundo?", opts: ["James Webb", "Spitzer", "Kepler"], ans: 0, exp: "Opera cerca del punto de Lagrange L2." },
+        { id: "n2", cat: "Novedades", q: "¿Qué tecnología de baterías promete mayor densidad que el ion-litio?", opts: ["Estado sólido", "Níquel-cadmio", "Plomo-ácido"], ans: 0, exp: "Reemplaza el electrolito líquido por uno sólido." },
+        { id: "n3", cat: "Novedades", q: "¿Qué técnica permite editar genes con alta precisión?", opts: ["CRISPR-Cas9", "PCR-RT", "ELISA"], ans: 0, exp: "Sistema de corte guiado por ARN." },
+        { id: "n4", cat: "Novedades", q: "¿Qué arquitectura de procesadores destaca por eficiencia energética móvil?", opts: ["ARM", "x86-32", "SPARC"], ans: 0, exp: "Domina smartphones y sistemas embebidos." },
+        { id: "n5", cat: "Novedades", q: "¿Qué estándar inalámbrico reduce latencia en redes locales modernas?", opts: ["Wi-Fi 7", "Wi-Fi 3", "Bluetooth 2.0"], ans: 0, exp: "Incorpora canales de 320 MHz y operación multi-enlace." },
+        { id: "n6", cat: "Novedades", q: "¿Qué enfoque de computación usa cúbits en superposición?", opts: ["Computación cuántica", "Computación difusa", "Computación óptica"], ans: 0, exp: "Aprovecha superposición y entrelazamiento cuántico." },
+
+        // Tecnología (6)
+        { id: "t1", cat: "Tecnología", q: "¿Qué protocolo cifra la navegación web segura en HTTPS?", opts: ["TLS / SSL", "FTP / SFTP", "SMTP / IMAP"], ans: 0, exp: "Garantiza confidencialidad e integridad del canal." },
+        { id: "t2", cat: "Tecnología", q: "¿Qué estructura sigue el orden LIFO?", opts: ["Pila (Stack)", "Cola (Queue)", "Árbol B"], ans: 0, exp: "El último elemento insertado es el primero en salir." },
+        { id: "t3", cat: "Tecnología", q: "¿Qué almacén local del navegador persiste datos sin caducidad?", opts: ["localStorage", "sessionStorage", "Cache-Control"], ans: 0, exp: "Mantiene pares clave-valor por origen." },
+        { id: "t4", cat: "Tecnología", q: "¿Qué componente de un PWA permite trabajar sin conexión?", opts: ["Service Worker", "WebGL", "Canvas 2D"], ans: 0, exp: "Intercepta peticiones y gestiona caché." },
+        { id: "t5", cat: "Tecnología", q: "¿Qué complejidad temporal tiene la búsqueda binaria en un arreglo ordenado?", opts: ["O(log n)", "O(n log n)", "O(n²)"], ans: 0, exp: "Divide el espacio de búsqueda a la mitad en cada paso." },
+        { id: "t6", cat: "Tecnología", q: "¿Qué función hash se usa comúnmente para verificar integridad?", opts: ["SHA-256", "Base64", "URL-Encode"], ans: 0, exp: "Produce un resumen criptográfico de 256 bits." },
+
+        // Gramática (6)
+        { id: "gr1", cat: "Gramática", q: "¿Cuál de estas palabras está escrita correctamente?", opts: ["Exuberante", "Exhuberante", "Eshuberante"], ans: 0, exp: "No lleva h intermedia tras la x." },
+        { id: "gr2", cat: "Gramática", q: "¿Qué categoría gramatical es 'rápidamente'?", opts: ["Adverbio de modo", "Adjetivo calificativo", "Pronombre relativo"], ans: 0, exp: "Modifica a un verbo, adjetivo u otro adverbio." },
+        { id: "gr3", cat: "Gramática", q: "¿Cuál es el plural correcto de 'régimen'?", opts: ["Regímenes", "Régimenes", "Regímen"], ans: 0, exp: "Cambia la posición de la sílaba tónica al pluralizarse." },
+        { id: "gr4", cat: "Gramática", q: "¿Qué oración presenta dequeísmo incorrecto?", opts: ["Pienso de que vendrá", "Me alegro de que vengas", "Confío en que apruebes"], ans: 0, exp: "'Pensar' no rige preposición 'de' ante 'que'." },
+        { id: "gr5", cat: "Gramática", q: "¿Cuál palabra es esdrújula?", opts: ["Psicológico", "Comedor", "Reloj"], ans: 0, exp: "Lleva tilde en la antepenúltima sílaba." },
+        { id: "gr6", cat: "Gramática", q: "¿Qué signo introduce una aclaración o enumeración explicativa?", opts: ["Dos puntos", "Punto y coma", "Diéresis"], ans: 0, exp: "Detienen el discurso para llamar la atención sobre lo que sigue." },
+
+        // Matemáticas (6)
+        { id: "m1", cat: "Matemáticas", q: "¿Cuánto es el 15% de 240?", opts: ["36", "34", "38"], ans: 0, exp: "0.15 × 240 = 36." },
+        { id: "m2", cat: "Matemáticas", q: "¿Cuál es el valor de x en 3x - 7 = 14?", opts: ["7", "6", "8"], ans: 0, exp: "3x = 21 → x = 7." },
+        { id: "m3", cat: "Matemáticas", q: "¿Cuál es el mínimo común múltiplo de 12 y 18?", opts: ["36", "24", "54"], ans: 0, exp: "2² × 3² = 36." },
+        { id: "m4", cat: "Matemáticas", q: "¿Cuánto vale 5! (factorial de 5)?", opts: ["120", "60", "240"], ans: 0, exp: "5 × 4 × 3 × 2 × 1 = 120." },
+        { id: "m5", cat: "Matemáticas", q: "¿Cuál es la raíz cuadrada principal de 625?", opts: ["25", "15", "35"], ans: 0, exp: "25 × 25 = 625." },
+        { id: "m6", cat: "Matemáticas", q: "¿Qué número es primo?", opts: ["47", "49", "51"], ans: 0, exp: "49 = 7² y 51 = 3 × 17." },
+
+        // Cálculo (6)
+        { id: "ca1", cat: "Cálculo", q: "¿Cuál es la derivada de f(x) = x² + 5x?", opts: ["2x + 5", "x² + 5", "2x + 1"], ans: 0, exp: "Aplicando regla de la potencia y linealidad." },
+        { id: "ca2", cat: "Cálculo", q: "¿Cuál es la integral indefinida de 2x dx?", opts: ["x² + C", "2x² + C", "x + C"], ans: 0, exp: "La derivada de x² + C es 2x." },
+        { id: "ca3", cat: "Cálculo", q: "¿Cuál es la derivada de sen(x)?", opts: ["cos(x)", "-cos(x)", "-sen(x)"], ans: 0, exp: "d/dx[sen(x)] = cos(x)." },
+        { id: "ca4", cat: "Cálculo", q: "¿Cuánto vale el límite de (x² - 1)/(x - 1) cuando x → 1?", opts: ["2", "1", "0"], ans: 0, exp: "Factorizando (x + 1) y evaluando en 1 da 2." },
+        { id: "ca5", cat: "Cálculo", q: "¿Cuál es la derivada de e^(3x)?", opts: ["3e^(3x)", "e^(3x)", "3xe^(2x)"], ans: 0, exp: "Por regla de la cadena se multiplica por 3." },
+        { id: "ca6", cat: "Cálculo", q: "¿Qué teorema conecta derivación e integración?", opts: ["Teorema Fundamental", "Teorema de Bayes", "Teorema de Rolle"], ans: 0, exp: "Relaciona la antiderivada con la integral definida." },
+
+        // Geometría (6)
+        { id: "ge1", cat: "Geometría", q: "¿Cuánto suman los ángulos interiores de un hexágono convexo?", opts: ["720°", "540°", "900°"], ans: 0, exp: "(6 - 2) × 180° = 720°." },
+        { id: "ge2", cat: "Geometría", q: "¿Cuál es el área de un círculo de radio 3 cm?", opts: ["9π cm²", "6π cm²", "12π cm²"], ans: 0, exp: "A = πr² = π(3)² = 9π cm²." },
+        { id: "ge3", cat: "Geometría", q: "¿Cuál es la hipotenusa de un triángulo rectángulo de catetos 6 y 8?", opts: ["10", "12", "14"], ans: 0, exp: "√(6² + 8²) = √100 = 10." },
+        { id: "ge4", cat: "Geometría", q: "¿Cuántas diagonales tiene un pentágono?", opts: ["5", "4", "6"], ans: 0, exp: "n(n - 3)/2 = 5(2)/2 = 5." },
+        { id: "ge5", cat: "Geometría", q: "¿Cómo se llama un triángulo con todos sus lados distintos?", opts: ["Escaleno", "Isósceles", "Equilátero"], ans: 0, exp: "Sus tres ángulos también son diferentes." },
+        { id: "ge6", cat: "Geometría", q: "¿Cuál es el volumen de un cubo de arista 4 cm?", opts: ["64 cm³", "48 cm³", "32 cm³"], ans: 0, exp: "V = a³ = 4³ = 64 cm³." },
+
+        // Tendencias (6)
+        { id: "tr1", cat: "Tendencias", q: "¿Qué técnica permite que un modelo aprenda con pocos ejemplos?", opts: ["Few-shot learning", "Overfitting", "Pruning"], ans: 0, exp: "Usa demostraciones breves dentro del contexto." },
+        { id: "tr2", cat: "Tendencias", q: "¿Qué arquitectura impulsa los modelos modernos de lenguaje?", opts: ["Transformer", "Perceptrón simple", "SOM"], ans: 0, exp: "Basa su representación en mecanismos de atención." },
+        { id: "tr3", cat: "Tendencias", q: "¿Qué práctica conecta modelos a fuentes verificables externas?", opts: ["RAG", "Minificación", "Sharding"], ans: 0, exp: "Retrieval-Augmented Generation recupera contexto antes de responder." },
+        { id: "tr4", cat: "Tendencias", q: "¿Qué enfoque reduce el consumo de memoria de un modelo sin reentrenar?", opts: ["Cuantización", "Compilación JIT", "Rasterización"], ans: 0, exp: "Representa pesos con menor precisión numérica." },
+        { id: "tr5", cat: "Tendencias", q: "¿Qué métrica evalúa la latencia hasta el primer token generado?", opts: ["TTFT", "FPS", "DPI"], ans: 0, exp: "Time To First Token mide la capacidad de respuesta inicial." },
+        { id: "tr6", cat: "Tendencias", q: "¿Qué principio exige trazabilidad y control humano en sistemas críticos?", opts: ["Human-in-the-loop", "Zero-copy", "Fire-and-forget"], ans: 0, exp: "Mantiene supervisión experta en decisiones sensibles." }
       ];
 
-const THEMES = [
+      const THEMES = [
         { name: "Órbita Ámbar", bg: "#0b1120", accent: "#f59e0b", grid: "rgba(255,255,255,0.08)" },
         { name: "Pulso Neón", bg: "#0a192f", accent: "#38bdf8", grid: "rgba(56,189,248,0.12)" },
         { name: "Circuito Esmeralda", bg: "#06211c", accent: "#10b981", grid: "rgba(16,185,129,0.14)" },
@@ -667,6 +771,7 @@ const THEMES = [
         levelDisplay: document.getElementById("levelDisplay"),
         timerDisplay: document.getElementById("timerDisplay"),
         pairsDisplay: document.getElementById("pairsDisplay"),
+        masteryDisplay: document.getElementById("masteryDisplay"),
         progressFill: document.getElementById("progressFill"),
         statusMsg: document.getElementById("statusMsg"),
         btnHint: document.getElementById("btnHint"),
@@ -681,6 +786,7 @@ const THEMES = [
         btnSaveProfile: document.getElementById("btnSaveProfile"),
         quizModal: document.getElementById("quizModal"),
         quizCategory: document.getElementById("quizCategory"),
+        quizModeBadge: document.getElementById("quizModeBadge"),
         quizSeconds: document.getElementById("quizSeconds"),
         quizTimerBar: document.getElementById("quizTimerBar"),
         quizQuestion: document.getElementById("quizQuestion"),
@@ -697,17 +803,31 @@ const THEMES = [
         btnNextLevel: document.getElementById("btnNextLevel"),
         btnShowChartModal: document.getElementById("btnShowChartModal"),
         statsModal: document.getElementById("statsModal"),
+        masterySummary: document.getElementById("masterySummary"),
         rankingList: document.getElementById("rankingList"),
         btnCloseStats: document.getElementById("btnCloseStats"),
         btnClearData: document.getElementById("btnClearData")
       };
 
-      let userProfile = JSON.parse(localStorage.getItem("star_iq_user") || "null");
+      const safeParse = (key, fallback) => {
+        try {
+          const val = JSON.parse(localStorage.getItem(key) || "null");
+          return val ?? fallback;
+        } catch (e) {
+          return fallback;
+        }
+      };
+
+      let userProfile = safeParse("star_iq_user", null);
       let levelNum = parseInt(localStorage.getItem("star_iq_level") || "1", 10);
       let currentIQ = parseInt(localStorage.getItem("star_iq_current") || "100", 10);
       let bestIQ = parseInt(localStorage.getItem("star_iq_best") || String(currentIQ), 10);
-      let iqHistory = JSON.parse(localStorage.getItem("star_iq_history") || JSON.stringify([100]));
-      let topRanking = JSON.parse(localStorage.getItem("star_iq_ranking") || "[]");
+      let iqHistory = safeParse("star_iq_history", [100]);
+      let topRanking = safeParse("star_iq_ranking", []);
+
+// Estado educativo persistente: no repetir dominadas; reencolar falladas
+      let masteredIds = new Set(safeParse("star_iq_mastered", []));
+      let reviewQueue = safeParse("star_iq_review_queue", []);
 
       let currentLevel = null;
       let paths = {};
@@ -725,14 +845,14 @@ const THEMES = [
 
       let quizLocked = false;
       let quizInterval = null;
+      let quizTimeoutHandle = null;
       let quizTimeLeft = 60;
       let quizTotalAsked = 0;
       let quizTotalCorrect = 0;
       let quizTimes = [];
       let pendingPairForQuiz = null;
-      let usedQuestionIndices = new Set();
 
-let audioCtx = null;
+      let audioCtx = null;
       function playTone(freq, duration = 0.08, type = "sine", vol = 0.07) {
         if (!soundEnabled) return;
         try {
@@ -750,6 +870,15 @@ let audioCtx = null;
         } catch (e) {}
       }
 
+      function saveEducationalState() {
+        localStorage.setItem("star_iq_mastered", JSON.stringify([...masteredIds]));
+        localStorage.setItem("star_iq_review_queue", JSON.stringify(reviewQueue));
+      }
+
+      function updateMasteryDisplay() {
+        ui.masteryDisplay.textContent = `${masteredIds.size}/${QUESTION_BANK.length}`;
+      }
+
       function getAgeNorm(age) {
         const a = Number(age) || 25;
         if (a <= 12) return { label: "Infantil (6-12)", sizeBonus: 0, timeFactor: 1.45, wallStart: 4 };
@@ -764,7 +893,7 @@ let audioCtx = null;
           return;
         }
         const norm = getAgeNorm(userProfile.age);
-        ui.userBanner.innerHTML = `<strong>${userProfile.name}</strong> · ${userProfile.age} años (${norm.label})`;
+        ui.userBanner.innerHTML = `<strong>${userProfile.name}</strong> · ${userProfile.age}a (${norm.label})`;
       }
 
       function shuffle(arr) {
@@ -820,7 +949,7 @@ let audioCtx = null;
             if (!moved) break;
           }
 
-          if (walk.length >= minLen) {
+if (walk.length >= minLen) {
             walk.forEach(([r, c]) => occupied.add(key(r, c)));
             pairs.push({
               id: `p${pairs.length}`,
@@ -889,6 +1018,11 @@ let audioCtx = null;
       }
 
       function startLevel(num, reuseCurrent = false) {
+        clearTimeout(quizTimeoutHandle);
+        clearInterval(quizInterval);
+        quizLocked = false;
+        ui.quizModal.classList.remove("active");
+
         levelNum = num;
         localStorage.setItem("star_iq_level", String(levelNum));
         if (!reuseCurrent || !currentLevel) currentLevel = generateProceduralLevel(levelNum);
@@ -920,7 +1054,10 @@ let audioCtx = null;
 
         ui.levelDisplay.textContent = String(levelNum);
         ui.iqValue.textContent = String(currentIQ);
-        ui.statusMsg.textContent = "Une un color para responder su pregunta y avanzar.";
+        updateMasteryDisplay();
+        ui.statusMsg.textContent = reviewQueue.length > 0
+          ? `Tienes ${reviewQueue.length} pregunta(s) en repaso educativo.`
+          : "Une un color para responder su pregunta y avanzar.";
         ui.resultModal.classList.remove("active");
 
         resizeCanvas();
@@ -928,7 +1065,7 @@ let audioCtx = null;
         draw();
       }
 
-function resizeCanvas() {
+      function resizeCanvas() {
         const rect = canvas.parentElement.getBoundingClientRect();
         const size = Math.min(rect.width - 20, rect.height - 20);
         const dpr = window.devicePixelRatio || 1;
@@ -961,7 +1098,7 @@ function resizeCanvas() {
           ctx.beginPath(); ctx.moveTo(0, pos); ctx.lineTo(boardSize, pos); ctx.stroke();
         }
 
-        currentLevel.walls.forEach(([r, c]) => {
+currentLevel.walls.forEach(([r, c]) => {
           const x = c * cellSize + 4, y = r * cellSize + 4, w = cellSize - 8;
           ctx.save();
           ctx.fillStyle = "#334155"; ctx.strokeStyle = "#64748b"; ctx.lineWidth = 2;
@@ -1102,15 +1239,28 @@ canvas.addEventListener("pointerdown", e => { e.preventDefault(); handleStart(e.
       canvas.addEventListener("pointermove", e => { e.preventDefault(); handleMove(e.clientX, e.clientY); });
       window.addEventListener("pointerup", () => { isDrawing = false; activePairId = null; });
 
-      function pickRandomQuestion() {
-        if (usedQuestionIndices.size >= QUESTION_BANK.length) usedQuestionIndices.clear();
-        const available = [];
-        for (let i = 0; i < QUESTION_BANK.length; i++) {
-          if (!usedQuestionIndices.has(i)) available.push(i);
+      // === SELECCIÓN SIN REPETICIÓN + REPASO EDUCATIVO ===
+      function pickEducationalQuestion() {
+        // 1. Si hay preguntas falladas pendientes de repaso (cada 2 turnos o cuando no quedan nuevas)
+        const pendingReviewId = reviewQueue.length > 0 ? reviewQueue[0] : null;
+        const reviewObj = pendingReviewId ? QUESTION_BANK.find(q => q.id === pendingReviewId) : null;
+
+        const unseen = QUESTION_BANK.filter(q => !masteredIds.has(q.id) && !reviewQueue.includes(q.id));
+
+        if (reviewObj && (unseen.length === 0 || quizTotalAsked % 2 === 1)) {
+          return { question: reviewObj, isReview: true };
         }
-        const chosenIdx = available[Math.floor(Math.random() * available.length)];
-        usedQuestionIndices.add(chosenIdx);
-        return QUESTION_BANK[chosenIdx];
+
+        if (unseen.length > 0) {
+          const chosen = unseen[Math.floor(Math.random() * unseen.length)];
+          return { question: chosen, isReview: false };
+        }
+
+        // 2. Si el usuario ya dominó las 72 preguntas, reinicia el ciclo de dominio conservando el repaso
+        masteredIds.clear();
+        saveEducationalState();
+        const fallback = QUESTION_BANK[Math.floor(Math.random() * QUESTION_BANK.length)];
+        return { question: fallback, isReview: false };
       }
 
       function openQuizForPair(pair) {
@@ -1119,11 +1269,12 @@ canvas.addEventListener("pointerdown", e => { e.preventDefault(); handleStart(e.
         quizTotalAsked++;
         quizTimeLeft = 60;
 
-        const qObj = pickRandomQuestion();
+        const { question: qObj, isReview } = pickEducationalQuestion();
         const correctText = qObj.opts[qObj.ans];
         const shuffledOpts = shuffle([...qObj.opts]);
 
         ui.quizCategory.textContent = qObj.cat;
+        ui.quizModeBadge.style.display = isReview ? "inline-block" : "none";
         ui.quizQuestion.textContent = qObj.q;
         ui.quizFeedback.textContent = "";
         ui.quizSeconds.textContent = "60s";
@@ -1134,7 +1285,7 @@ canvas.addEventListener("pointerdown", e => { e.preventDefault(); handleStart(e.
           const btn = document.createElement("button");
           btn.className = "quiz-opt-btn";
           btn.textContent = optText;
-          btn.addEventListener("click", () => handleQuizAnswer(btn, optText === correctText, correctText));
+          btn.addEventListener("click", () => handleQuizAnswer(btn, optText === correctText, correctText, qObj));
           ui.quizOptions.appendChild(btn);
         });
 
@@ -1146,12 +1297,12 @@ canvas.addEventListener("pointerdown", e => { e.preventDefault(); handleStart(e.
           ui.quizTimerBar.style.width = `${(quizTimeLeft / 60) * 100}%`;
           if (quizTimeLeft <= 0) {
             clearInterval(quizInterval);
-            handleQuizTimeout(correctText);
+            handleQuizTimeout(correctText, qObj);
           }
         }, 1000);
       }
 
-      function handleQuizAnswer(btn, isCorrect, correctText) {
+      function handleQuizAnswer(btn, isCorrect, correctText, qObj) {
         clearInterval(quizInterval);
         const allBtns = ui.quizOptions.querySelectorAll("button");
         allBtns.forEach(b => b.disabled = true);
@@ -1162,39 +1313,50 @@ canvas.addEventListener("pointerdown", e => { e.preventDefault(); handleStart(e.
         if (isCorrect) {
           btn.classList.add("correct");
           ui.quizFeedback.style.color = "var(--success)";
-          ui.quizFeedback.textContent = `✅ ¡Correcto en ${timeUsed}s! Color desbloqueado.`;
+          ui.quizFeedback.textContent = `✅ ¡Correcto (${timeUsed}s)! ${qObj.exp}`;
           quizTotalCorrect++;
           verifiedPairs.add(pendingPairForQuiz.id);
-          playTone(760, 0.14, "triangle", 0.09);
 
-          setTimeout(() => {
+          // Marca como dominada y retira de la cola de repaso
+          masteredIds.add(qObj.id);
+          reviewQueue = reviewQueue.filter(id => id !== qObj.id);
+          saveEducationalState();
+          updateMasteryDisplay();
+
+          playTone(760, 0.14, "triangle", 0.09);
+          quizTimeoutHandle = setTimeout(() => {
             ui.quizModal.classList.remove("active");
             quizLocked = false;
             pendingPairForQuiz = null;
             updateProgressUI();
             draw();
             checkWin();
-          }, 950);
+          }, 1500);
         } else {
           btn.classList.add("wrong");
           allBtns.forEach(b => { if (b.textContent === correctText) b.classList.add("correct"); });
           mistakes++;
           ui.quizFeedback.style.color = "var(--danger)";
-          ui.quizFeedback.textContent = "❌ Incorrecto. Vuelve a unir este color con otra pregunta.";
-          playTone(170, 0.2, "sawtooth", 0.09);
+          ui.quizFeedback.textContent = `❌ Se repetirá hasta acertar. ${qObj.exp}`;
 
-          setTimeout(() => {
+          // Reencola al final para refuerzo educativo
+          reviewQueue = reviewQueue.filter(id => id !== qObj.id);
+          reviewQueue.push(qObj.id);
+          saveEducationalState();
+
+          playTone(170, 0.2, "sawtooth", 0.09);
+          quizTimeoutHandle = setTimeout(() => {
             paths[pendingPairForQuiz.id] = [];
             ui.quizModal.classList.remove("active");
             quizLocked = false;
             pendingPairForQuiz = null;
             updateProgressUI();
             draw();
-          }, 1450);
+          }, 1850);
         }
       }
 
-      function handleQuizTimeout(correctText) {
+      function handleQuizTimeout(correctText, qObj) {
         const allBtns = ui.quizOptions.querySelectorAll("button");
         allBtns.forEach(b => {
           b.disabled = true;
@@ -1203,20 +1365,24 @@ canvas.addEventListener("pointerdown", e => { e.preventDefault(); handleStart(e.
         quizTimes.push(60);
         mistakes++;
         ui.quizFeedback.style.color = "var(--danger)";
-        ui.quizFeedback.textContent = "⏱ Tiempo agotado (60s). Intenta de nuevo este color.";
-        playTone(150, 0.22, "sawtooth", 0.09);
+        ui.quizFeedback.textContent = `⏱ Tiempo agotado (60s). Se repetirá para aprender. ${qObj.exp}`;
 
-        setTimeout(() => {
+        reviewQueue = reviewQueue.filter(id => id !== qObj.id);
+        reviewQueue.push(qObj.id);
+        saveEducationalState();
+
+        playTone(150, 0.22, "sawtooth", 0.09);
+        quizTimeoutHandle = setTimeout(() => {
           paths[pendingPairForQuiz.id] = [];
           ui.quizModal.classList.remove("active");
           quizLocked = false;
           pendingPairForQuiz = null;
           updateProgressUI();
           draw();
-        }, 1450);
+        }, 1850);
       }
 
-      function updateProgressUI() {
+function updateProgressUI() {
         const count = verifiedPairs.size;
         ui.pairsDisplay.textContent = `${count} / ${currentLevel.pairs.length}`;
         ui.progressFill.style.width = `${Math.round((count / currentLevel.pairs.length) * 100)}%`;
@@ -1281,10 +1447,10 @@ canvas.addEventListener("pointerdown", e => { e.preventDefault(); handleStart(e.
         ui.resultModal.classList.add("active");
       }
 
-function drawStatsModal() {
+      function drawStatsModal() {
         const dpr = window.devicePixelRatio || 1;
         const w = chartCanvas.parentElement.clientWidth - 20;
-        const h = 150;
+        const h = 145;
         chartCanvas.width = w * dpr;
         chartCanvas.height = h * dpr;
         chartCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1313,6 +1479,11 @@ function drawStatsModal() {
           chartCtx.stroke();
         }
 
+        ui.masterySummary.innerHTML = `
+          <span>Dominadas: <strong>${masteredIds.size} / ${QUESTION_BANK.length}</strong></span>
+          <span>Pendientes repaso: <strong>${reviewQueue.length}</strong></span>
+        `;
+
         ui.rankingList.innerHTML = topRanking.length === 0
           ? `<div class="rank-row" style="justify-content:center;color:var(--text-muted)">Aún no hay evaluaciones guardadas.</div>`
           : topRanking.map((r, i) => `
@@ -1325,7 +1496,7 @@ function drawStatsModal() {
         ui.statsModal.classList.add("active");
       }
 
-      ui.btnSaveProfile.addEventListener("click", () => {
+ui.btnSaveProfile.addEventListener("click", () => {
         const name = ui.regName.value.trim();
         const email = ui.regEmail.value.trim();
         const age = parseInt(ui.regAge.value, 10);
@@ -1375,6 +1546,8 @@ function drawStatsModal() {
       ui.btnClearData.addEventListener("click", () => {
         localStorage.clear();
         currentIQ = 100; bestIQ = 100; iqHistory = [100]; topRanking = []; levelNum = 1; userProfile = null;
+        masteredIds.clear(); reviewQueue = [];
+        updateMasteryDisplay();
         ui.statsModal.classList.remove("active");
         updateUserBanner();
         ui.registerModal.classList.add("active");
@@ -1383,6 +1556,7 @@ function drawStatsModal() {
       window.addEventListener("resize", () => { resizeCanvas(); draw(); });
 
       updateUserBanner();
+      updateMasteryDisplay();
       if (!userProfile) {
         currentLevel = generateProceduralLevel(levelNum);
         resizeCanvas(); draw();
